@@ -10,6 +10,8 @@
  */
 
 session_save_path(\getenv('PLUG_SESSION_SAVE_PATH'));
+// a fixed new id: strict mode (on by default from PHP 8.6) would replace it
+ini_set('session.use_strict_mode', '0');
 session_id(\getenv('PLUG_SESSION_ID'));
 session_start();
 $_SESSION['hits'] = ($_SESSION['hits'] ?? 0) + 1;

@@ -57,7 +57,8 @@ test('a translated application\'s echo, header(), ob_start()/ob_get_clean(), php
     expect($status)->toBe(200);
     expect($statusLine)->toBeNull();
     expect($headers)->toBe([
-        "Set-Cookie: PHPSESSID={$sessionId}; path=/",
+        // PHP 8.6 defaults session.cookie_httponly to on and session.cookie_samesite to Lax
+        "Set-Cookie: PHPSESSID={$sessionId}; path=/" . (\ini_get('session.cookie_httponly') ? '; HttpOnly' : '') . ('' !== (string) \ini_get('session.cookie_samesite') ? '; SameSite=' . \ini_get('session.cookie_samesite') : ''),
         'Expires: Thu, 19 Nov 1981 08:52:00 GMT',
         'Cache-Control: no-store, no-cache, must-revalidate',
         'Pragma: no-cache',
